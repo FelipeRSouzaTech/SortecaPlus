@@ -12,7 +12,8 @@ export async function rodadaSync(log: (m: string) => void = console.log) {
     try {
       const { revalidateTag } = await import("next/cache");
       const { TAG_SORTEIOS } = await import("@/lib/lotofacil/repositorio");
-      revalidateTag(TAG_SORTEIOS);
+      // Next 16 exige o perfil; expire: 0 marca o cache como vencido na hora, como antes.
+      revalidateTag(TAG_SORTEIOS, { expire: 0 });
     } catch {
       // Fora de um request o Next pode recusar; o cache expira sozinho em 10 min.
     }
